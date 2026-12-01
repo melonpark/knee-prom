@@ -254,7 +254,7 @@ function render(){
   const p=pages[cur],m=missing(p);
   $('#stepTag').textContent=`${cur+1} / ${pages.length} · ${PT[p]||(INST[p]||{}).name||''}`;
   $('#missTag').textContent=m?(p==='info'?'등록번호·무릎·구분·시점 필요':`미응답 ${m}개`):'';
-  $('#bNext').disabled=m>0;$('#bNext').textContent=cur===pages.length-2?'완료':'다음 →';
+  $('#bNext').disabled=p==='info'&&m>0;$('#bNext').textContent=cur===pages.length-2?'완료':'다음 →';
   $('#bPrev').classList.toggle('hidden',cur===0||p==='done');$('#bNext').classList.toggle('hidden',p==='done'||p==='info');
   $('.bar').classList.toggle('hidden',p==='done'&&MODE==='patient');
   if(p==='done')renderSummary();
