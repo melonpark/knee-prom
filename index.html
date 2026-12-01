@@ -315,7 +315,7 @@ $('#pdate').value=today();
 if(P.get('pid'))$('#pid').value=P.get('pid');if(P.get('name'))$('#pname').value=P.get('name');if(P.get('date'))$('#pdate').value=P.get('date');
 ['side','track','visit'].forEach(k=>{if(P.get(k))seg[k]=P.get(k);});
 renderInfo();if(P.get('u')){const s=new Set(P.get('u').split(','));(TRACK_INST[seg.track]||[]).forEach(i=>use[i]=s.has(i));renderInfo();}
-if(MODE==='patient'){$('#modeTag').textContent='환자 입력';$('#qrCard').classList.add('hidden');if(P.get('pid')){$('#pid').readOnly=true;$('#pname').readOnly=true;}else{$('#pid').placeholder='진료카드/접수증의 등록번호';}$('#bStart').textContent='설문 시작 →';}
+if(MODE==='patient'){$('#modeTag').textContent='환자 입력';if(P.get('track')){const tr=$('.seg[data-key=track]').parentElement;tr.innerHTML=`<label class="f">구분</label><div class="opt on" style="pointer-events:none">${TRACK_KO[seg.track]}</div>`;}$('#qrCard').classList.add('hidden');if(P.get('pid')){$('#pid').readOnly=true;$('#pname').readOnly=true;}else{$('#pid').placeholder='진료카드/접수증의 등록번호';}$('#bStart').textContent='설문 시작 →';}
 if(P.get('a')){try{const a=JSON.parse(P.get('a'));buildAll();for(const k in a)ans[k]=a[k];buildPages();go(pages.length-1);}catch(e){go(0);}}else go(0);
 })();
 </script></body></html>
